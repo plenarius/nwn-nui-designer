@@ -7,6 +7,11 @@ releases:
   app: plenarius/nwn-nui-designer
 checksums:
   app: [SHA256SUMS]
+related:
+  # The Vault page's Related projects, in order: our other tools.
+  - ["NWN Landscaper", "https://neverwintervault.org/project/nwnee/other/tool/nwn-landscaper"]
+  - ["NWN Bake", "https://neverwintervault.org/project/nwnee/other/tool/nwn-bake"]
+  - ["Clean Models Extended Edition", "https://neverwintervault.org/project/nwnee/other/tool/clean-models-extended-edition-model-decompile-repair-and-compile"]
 files:
   - release: app
     asset: "nwn-nui-designer-{{app}}-windows-x64-setup.exe"
