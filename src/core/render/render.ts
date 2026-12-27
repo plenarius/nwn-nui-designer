@@ -76,6 +76,10 @@ export const COMBO_BORDER = 4;
 export const COMBO_SPACING_Y = 4;
 export const COMBO_LIST_EXTRA_W = 50;
 export const COMBO_LIST_MAX_H = 300;
+/** Nuklear's combo.button_padding.y, above and below the closed combo's arrow (the skin can't set it). */
+export const COMBO_BUTTON_PAD_Y = 4;
+/** Nuklear's combo.spacing.x, between the closed combo's text and the arrow's square. */
+export const COMBO_SPACING_X = 4;
 /** A group's or a list's padding (Nuklear's style.window.group_padding, which the skin does not set). */
 export const GROUP_PADDING_Y = 4;
 /** The window's padding when the skin sets no window.padding_y (Nuklear's default). */
@@ -964,10 +968,11 @@ export class Renderer {
     }
     const aname = this.skinStr("combo.button.normal", "nui_shld_down");
     const arrow = this.tex(aname);
-    const a = Math.min(h - 8, 22);
-    if (arrow && a > 2) this.paste(this.resized(aname, arrow, Math.trunc(a), Math.trunc(a)), x + w - a - 6, y + (h - a) / 2, this.alpha(ctx), ctx.clip);
+    // nk_combo_begin_text: the arrow has a square as wide as the box is high, and the text ends short of it.
+    const a = h - 2 * COMBO_BUTTON_PAD_Y;
+    if (arrow && a > 2) this.paste(this.resized(aname, arrow, Math.trunc(a), Math.trunc(a)), x + w - h, y + COMBO_BUTTON_PAD_Y, this.alpha(ctx), ctx.clip);
     const pad = this.skin.numOf("combo.content_padding_x", 10);
-    this.textIn(n, ctx, label, [x, y, w - a - 6, h], this.fontOf(e, ctx), color(this.skin.get("text.color", "#FFFFFFFF")), "left", "middle", this.alpha(ctx), pad);
+    this.textIn(n, ctx, label, [x + pad, y, w - h - 2 * pad - COMBO_SPACING_X, h], this.fontOf(e, ctx), color(this.skin.get("text.color", "#FFFFFFFF")), "left", "middle", this.alpha(ctx));
     this.comboOpen(n, r, ctx, Array.isArray(els) ? els : []);
   }
 
