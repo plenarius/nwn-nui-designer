@@ -416,4 +416,15 @@ describe("measured on the in-game deity window (1.8x Retina screenshot; DESIGN.m
     for (let yy = y; yy < y + 20 && first < 0; yy++) for (let xx = x; xx < x + 500; xx++) if (at(r.im, xx, yy)[0] > 128) first = yy;
     expect(first - y).toBeGreaterThanOrEqual(2);
   });
+
+  it("keeps a square as wide as a combo is high for its arrow, and 24 px of padding", async () => {
+    const f = res.skin.defaultFont;
+    const combo = (width: number): JsonObject => ({ type: "combo", elements: [["Global", 0]], value: 0, width, height: 35 });
+    const cut = async (width: number) => (await draw(doc(combo(width)))).problems.filter((p) => p.kind === "clipped text").map((p) => p.text);
+    const need = Math.ceil(f.width("Global")) + 35 + 24;
+    expect(await cut(need)).toEqual([]);
+    // The Dice window's Broadcast combo, 100 wide, showed "Globa" in the game.
+    expect(need).toBeGreaterThan(100);
+    expect((await cut(100)).join()).toMatch(/"Global" is \d+ px wide, 41 px fit/);
+  });
 });

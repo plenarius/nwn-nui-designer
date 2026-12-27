@@ -336,6 +336,10 @@ vertical one too [tested in game; the reservation itself is inferred, not traced
 **The box** (`NuiCombo`; its constructor) asks for 150·s wide and 35·s high, both strong, with the usual margin 2
 ([Default sizes](#default-sizes)) [code].
 
+**The closed box** (`nk_combo_begin_text`) keeps a square as wide as the box is high for its arrow, drawn 4 px in from the
+square's top and bottom, so the chosen entry gets the width less the height, 2 × `combo.content_padding_x` (10) and 4 of
+spacing: 41 px of a combo 100 wide and 35 high [code].
+
 **The open list** (`nk_combo_callback`, as the client builds its size) [code]:
 
 - **Placement**: its left edge is the combo's left edge, its top the combo's bottom less `style.window.combo_border`
