@@ -8,8 +8,8 @@
   "knownWindowKeys": ["event_data", "formfile", "id", "local_version", "profiles", "subforms", "user_data"],
   "rules": {
     "fixed-size": {
-      "summary": "Windows are not resizable (sizes are static, nothing reflows). Layonara exempts the customisation window.",
-      "exempt": ["cust"]
+      "summary": "Windows are not resizable (sizes are static, nothing reflows). Layonara exempts the windows whose lists take the height a player gives them.",
+      "exempt": ["cust", "achv", "charsw", "handbook", "iuse", "lang"]
     },
     "max-content": {
       "width": 1000,

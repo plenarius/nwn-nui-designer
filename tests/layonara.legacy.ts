@@ -123,8 +123,8 @@ export const LAYONARA: StyleRuleSet = {
     {
       id: "fixed-size",
       title: "Fixed size",
-      summary: "Windows are not resizable (sizes are static, nothing reflows). Layonara exempts the customisation window.",
-      exempt: ["cust"],
+      summary: "Windows are not resizable (sizes are static, nothing reflows). Layonara exempts the windows whose lists take the height a player gives them.",
+      exempt: ["cust", "achv", "charsw", "handbook", "iuse", "lang"],
       check(ctx, report) {
         // A bound resizable is read from its sample value (the dump's binds, the framework profile); with none, the
         // game decides and the rule cannot tell.
